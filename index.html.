@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Fedis Fußball-Quiz</title>
+
+<style>
+
+body {
+
+  background:#101827;
+
+  color:white;
+
+  font-family:Arial,sans-serif;
+
+  text-align:center;
+
+  padding:20px;
+
+}
+
+main {max-width:550px;margin:auto}
+
+h1 {color:#7df0ad}
+
+.panel {
+
+  background:#1d2b40;
+
+  padding:20px;
+
+  border-radius:18px;
+
+  margin:15px 0;
+
+}
+
+#crest {
+
+  width:210px;
+
+  height:210px;
+
+  object-fit:contain;
+
+  background:white;
+
+  border-radius:15px;
+
+  padding:10px;
+
+}
+
+input {
+
+  width:90%;
+
+  padding:15px;
+
+  border-radius:10px;
+
+  font-size:17px;
+
+}
+
+button {
+
+  padding:14px 22px;
+
+  border:0;
+
+  border-radius:10px;
+
+  background:#7df0ad;
+
+  font-weight:bold;
+
+  font-size:16px;
+
+  margin:8px;
+
+}
+
+.hidden {display:none}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<h1>⚽ Fedis Fußball-Quiz</h1>
+
+<p>Erkennst du alle 50 Vereinswappen?</p>
+
+<div class="panel">
+
+<p>Punkte: <strong id="score">0</strong></p>
+
+<p>Fortschritt: <strong id="count">1 / 50</strong></p>
+
+</div>
+
+<div class="panel" id="game">
+
+<p>Zu welchem Verein gehört dieses Wappen?</p>
+
+<img id="crest" alt="Vereinswappen">
+
+<p id="country"></p>
+
+<input id="answer" placeholder="Vereinsnamen eingeben...">
+
+<br>
+
+<button id="check">Antwort prüfen</button>
+
+<p id="feedback"></p>
+
+<button id="next" class="hidden">Weiter ➜</button>
+
+</div>
+
+<div class="panel hidden" id="finish">
+
+<h2>Geschafft! 🏆</h2>
+
+<p id="finalScore"></p>
+
+<button onclick="restart()">Nochmal spielen</button>
+
+</div>
