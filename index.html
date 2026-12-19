@@ -311,48 +311,32 @@ function normalize(value){
 function loadBadge(team){
 
  $("crest").src="";
-
  $("crest").alt="Wappen wird geladen...";
-
  $("feedback").textContent="Wappen wird geladen...";
 
  const query=encodeURIComponent(team.n);
-
- const url="https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t="+query;
+ const url="https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t="+query;
 
  fetch(url)
-
  .then(response=>response.json())
-
  .then(data=>{
+  const found=data.teams && data.teams.find(x=>x.strBadge || x.strTeamBadge);
+  const badge=found && (found.strBadge || found.strTeamBadge);
 
-  const found=data.teams && data.teams.find(x=>x.strTeamBadge);
-
-  if(found){
-
-   $("crest").src=found.strTeamBadge;
-
+  if(badge){
+   $("crest").src=badge;
    $("crest").alt="Vereinswappen";
-
    $("feedback").textContent="";
-
   }else{
-
    $("crest").alt="Wappen nicht gefunden";
-
-   $("feedback").textContent="Wappen konnte nicht geladen werden. Du kannst trotzdem antworten.";
-
+   $("feedback").textContent="Wappen nicht gefunden.";
   }
-
  })
-
  .catch(()=>{
-
   $("crest").alt="Wappen nicht verfügbar";
-
-  $("feedback").textContent="Bild konnte nicht geladen werden. Bitte trotzdem antworten.";
-
+  $("feedback").textContent="Fehler beim Laden des Wappens.";
  });
+}
 
 }
 
